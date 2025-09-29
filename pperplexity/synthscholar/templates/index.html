@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SynthScholar - AI Research Podcaster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎧 SynthScholar</h1>
+            <p class="subtitle">Transform complex research into engaging podcast episodes</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>Start Your Research Journey</h2>
+                <p>Enter any complex topic below, and SynthScholar will research it using Comet AI and create a professional podcast episode for you.</p>
+                
+                <form id="researchForm">
+                    <div class="input-group">
+                        <label for="topic">Research Topic:</label>
+                        <textarea 
+                            id="topic" 
+                            name="topic" 
+                            placeholder="e.g., 'The impact of artificial intelligence on modern education', 'Quantum computing breakthroughs in 2024', 'Sustainable energy solutions for developing nations'"
+                            required
+                        ></textarea>
+                    </div>
+                    
+                    <button type="submit" id="generateBtn" class="btn-primary">
+                        <span class="btn-text">Generate Research Podcast</span>
+                        <span class="btn-loading" style="display: none;">
+                            <span class="spinner"></span>
+                            Researching with Comet...
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="result" class="card result-card" style="display: none;">
+                <h2>Your Research Podcast is Ready! 🎉</h2>
+                <div class="result-content">
+                    <div class="audio-player">
+                        <audio id="audioPlayer" controls style="width: 100%;">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    <div class="script-preview">
+                        <h3>Script Preview:</h3>
+                        <p id="scriptPreview"></p>
+                    </div>
+                    <div class="actions">
+                        <a id="downloadBtn" class="btn-secondary" download>
+                            📥 Download Podcast
+                        </a>
+                        <button id="newResearchBtn" class="btn-outline">
+                            🎧 Create Another Podcast
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error" class="card error-card" style="display: none;">
+                <h2>Something went wrong 😔</h2>
+                <p id="errorMessage"></p>
+                <button id="retryBtn" class="btn-outline">Try Again</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built with ❤️ for the Perplexity Comet Hackathon | Powered by Agentic AI</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
